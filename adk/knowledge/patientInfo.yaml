@@ -1,0 +1,17 @@
+spec_version: v1
+kind: knowledge_base 
+name: patientInfo
+description: |
+   Informationen zu den Patienten und deren Vitaldaten.
+   Die Excel-Datei enthält folgende Spalten:
+   - Nachname: Nachname des Patienten
+   - Vorname: Vorname des Patienten
+   - Alter: Alter in Jahren
+   - Geschlecht: M/W/D
+   - Diagnose: Medizinische Diagnose (z.B. Koxarthrose, Osteoporose)
+   - Knochendichte_T_Score: T-Score Wert zur Knochendichtemessung
+   - Acetabulum_Messung_mm: Gemessene Größe des Acetabulums
+   - Femur_Kanal_mm: Gemessener Durchmesser des Femurkanals
+   - Aktivitaetslevel: Einschätzung der körperlichen Aktivität (Hoch, Niedrig, etc.)
+documents:
+   - "./patienten.xlsx"

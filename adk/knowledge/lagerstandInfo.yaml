@@ -1,0 +1,24 @@
+spec_version: v1
+kind: knowledge_base 
+name: LagerstandInfo
+description: |
+   Lagerstandinformationen zu den Hüftgelenken.
+   Die Excel-Datei enthält folgende Spalten:
+   - Artikelnummer: Eindeutige ID des Produkts
+   - Hersteller: Name des Herstellers
+   - Produkttyp: Art des Gelenks (z.B. Zementiert, Zementfrei, Kurzschaft)
+   - Cup-Größe (mm): Größe der Hüftpfanne
+   - Schaftlänge (mm): Länge des Schafts
+   - Schaftdurchmesser (mm): Durchmesser des Schafts
+   - Material: Material des Implantats
+   - Oberflächenbeschichtung: Beschichtung des Materials
+   - Lagerbestand: Aktuelle Anzahl im Lager
+   - Mindestbestand: Mindestanzahl die vorrätig sein sollte
+   - Nachbestellen: Ja/Nein Flag
+   - Lieferzeit (Tage): Zeit bis zur Nachlieferung
+   - Stückpreis (EUR): Preis pro Einheit
+   - Gesamtwert (EUR): Gesamtwert des Bestands
+   - Lagerort: Physischer Ort im Lager
+   - Letzte Bewegung: Datum der letzten Änderung
+documents:
+   - "./lagerstand.xlsx"

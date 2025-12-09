@@ -1,0 +1,139 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "FastAPI",
+        "version": "0.1.0"
+    },
+    "servers": [
+        {
+            "url": "https://hipjointinference.23ow6mix3vs9.us-south.codeengine.appdomain.cloud"
+        }
+    ],
+    "paths": {
+        "/predict": {
+            "post": {
+                "summary": "hipJointInference",
+                "description": "Bestimmt das benötigte Hüftgelenk-Produkt basierend auf Patientenvitaldaten, einschließlich Knochendichte, Alter, Aktivitätslevel und Messungen.",
+                "operationId": "hipJointInference",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatientVitals"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "PatientVitals": {
+                "properties": {
+                    "knochendichte_t_score": {
+                        "type": "number",
+                        "title": "Knochendichte T Score",
+                        "description": "T-Score der Knochendichte zur Bestimmung von Osteoporose."
+                    },
+                    "alter": {
+                        "type": "integer",
+                        "title": "Alter",
+                        "description": "Alter des Patienten in Jahren."
+                    },
+                    "aktivitaets_level": {
+                        "type": "string",
+                        "title": "Aktivitaets Level",
+                        "description": "Aktivitätsniveau des Patienten, z.B. 'Hoch' oder 'Niedrig'."
+                    },
+                    "acetabulum_messung_mm": {
+                        "type": "number",
+                        "title": "Acetabulum Messung Mm",
+                        "description": "Messung des Acetabulums in Millimetern."
+                    },
+                    "femur_kanal_messung_mm": {
+                        "type": "number",
+                        "title": "Femur Kanal Messung Mm",
+                        "description": "Messung des Femurkanals in Millimetern."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "knochendichte_t_score",
+                    "alter",
+                    "aktivitaets_level",
+                    "acetabulum_messung_mm",
+                    "femur_kanal_messung_mm"
+                ],
+                "title": "PatientVitals"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        }
+    }
+}
